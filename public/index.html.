@@ -49,7 +49,7 @@ function render(){
  $("greeting").textContent=state.vip?"VIP-император 👑":"Каждое нажатие приближает тебя к трону";
 }
 async function api(url,body){
- const r=await fetch(url,{method:body?"POST":"GET",headers:{"Content-Type":"application/json","X-Telegram-Init-Data":initData},body:body?JSON.stringify(body):undefined});
+ const r=await onrender (url,{method:body?"POST":"GET",headers:{"Content-Type":"application/json","X-Telegram-Init-Data":initData},body:body?JSON.stringify(body):undefined});
  const data=await r.json(); if(!r.ok)throw Error(data.error||"Ошибка"); return data;
 }
 async function refresh(){try{state=await api("/api/state");render()}catch(e){if(!initData){$("notice").textContent="Открой игру через Telegram-бота после публикации.";}}}
