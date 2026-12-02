@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Золотая империя</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--gold:#f7c948;--gold2:#ffdf75;--panel:#292012;--muted:#c9b98e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#72501a 0,#21170b 52%,#100d09 100%);color:#fff4d2;font-family:system-ui,-apple-system,sans-serif}
+main{max-width:520px;margin:auto;padding:20px 16px 36px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;color:var(--gold);letter-spacing:1px;font-size:20px}.tag{border:1px solid #98732c;border-radius:20px;padding:6px 10px;color:var(--gold2);font-size:12px}
+h1{text-align:center;font-size:25px;margin:22px 0 4px}.sub{text-align:center;color:var(--muted);font-size:13px}
+.balance{margin:22px auto 16px;text-align:center;background:linear-gradient(135deg,#3b2b12,#21190d);border:1px solid #a77b26;border-radius:18px;padding:16px;box-shadow:0 10px 35px #0006}.balance small{color:var(--muted)}.amount{font-size:36px;font-weight:900;color:var(--gold2);margin-top:4px}
+.coin-wrap{display:flex;justify-content:center;margin:20px 0}.coin{width:205px;height:205px;border-radius:50%;border:8px solid #fbe28a;background:radial-gradient(circle at 35% 25%,#fff0a5,#e5a91d 48%,#8d5310 100%);box-shadow:0 0 0 5px #9a681b,0 12px 30px #0009,inset 0 0 0 5px #ffe58b;display:grid;place-items:center;color:#70400b;font-size:92px;font-weight:1000;text-shadow:0 2px #fff3;cursor:pointer;user-select:none;transition:transform .08s}.coin:active{transform:scale(.94)}.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:-8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.stat,.panel{background:#241b10;border:1px solid #5b431e;border-radius:14px;padding:13px}.stat b{display:block;color:var(--gold2);font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 10px}.tab{background:#3a2a14;border:1px solid #72521f;border-radius:10px;padding:11px;color:#ffe8a6;font-weight:700}.tab.active{background:#a87319;color:#fff}.section-title{color:var(--gold);font-size:17px;margin:12px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0}.item p{margin:3px 0;color:var(--muted);font-size:12px}.buy{background:linear-gradient(#ffdf75,#d99a22);border:0;border-radius:9px;padding:10px 12px;font-weight:900;color:#402506;min-width:100px}
+button{cursor:pointer}.notice{text-align:center;min-height:22px;color:#ffdf75;font-size:13px;margin:10px 0}.footer{text-align:center;color:#897b5e;font-size:11px;margin-top:22px}
+.hidden{display:none}.vip{color:#ffdc66;font-weight:900}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">👑 ЗОЛОТАЯ ИМПЕРИЯ</div><div class="tag">СЕЗОН I</div></div>
+<h1>Построй свою империю</h1><div class="sub" id="greeting">Каждое нажатие приближает тебя к трону</div>
+<div class="balance"><small>ТВОЁ ЗОЛОТО</small><div class="amount" id="coins">0 🪙</div></div>
+<div class="coin-wrap"><button class="coin" id="tap" aria-label="Нажать и заработать золото">₿</button></div>
+<div class="hint">Нажимай на монету, чтобы добывать золото</div>
+<div class="stats"><div class="stat"><b id="perClick">+1</b><span>Золота за нажатие</span></div><div class="stat"><b id="auto">0/сек</b><span>Пассивный доход</span></div></div>
+<div class="tabs"><button class="tab active" data-tab="upgrades">⚒ Улучшения</button><button class="tab" data-tab="shop">⭐ Магазин</button></div>
+<section id="upgrades"><div class="section-title">Улучши добычу</div>
+<div class="panel item"><div><b>⚒ Сильнее клик</b><p>+1 золото за каждое нажатие</p><p>Цена: <span id="clickCost">25</span> 🪙</p></div><button class="buy" id="buyClick">Купить</button></div>
+<div class="panel item"><div><b>🏭 Золотая шахта</b><p>+1 золото каждую секунду</p><p>Цена: <span id="autoCost">100</span> 🪙</p></div><button class="buy" id="buyAuto">Купить</button></div></section>
+<section id="shop" class="hidden"><div class="section-title">Премиум-магазин</div>
+<div class="panel item"><div><b>🪙 Мешок золота</b><p>1 000 игровых монет</p><span class="vip">10 ⭐</span></div><button class="buy" data-product="coins1">Купить</button></div>
+<div class="panel item"><div><b>💰 Сундук золота</b><p>10 000 игровых монет</p><span class="vip">50 ⭐</span></div><button class="buy" data-product="coins2">Купить</button></div>
+<div class="panel item"><div><b>👑 VIP-статус</b><p>VIP-значок и 5 000 монет</p><span class="vip">100 ⭐</span></div><button class="buy" data-product="vip">Купить</button></div>
+<p class="sub">Платёж придёт сообщением от бота. Сначала открой чат с ботом и нажми Start.</p></section>
+<div class="notice" id="notice"></div><div class="footer">Игровые монеты не являются деньгами и не выводятся из игры.</div>
+</main>
+<script>
+const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
+const initData=tg?.initData || (location.hostname==="localhost"?"demo":"");
+let state={coins:0,perClick:1,auto:0,level:1,vip:false};
+const $=id=>document.getElementById(id);
+function clickCost(){return Math.floor(25*Math.pow(1.7,state.level-1))}
+function autoCost(){return Math.floor(100*Math.pow(1.8,state.auto))}
+function render(){
+ $("coins").textContent=Math.floor(state.coins).toLocaleString("ru-RU")+" 🪙";
+ $("perClick").textContent="+"+state.perClick; $("auto").textContent=state.auto+"/сек";
+ $("clickCost").textContent=clickCost().toLocaleString("ru-RU"); $("autoCost").textContent=autoCost().toLocaleString("ru-RU");
+ $("greeting").textContent=state.vip?"VIP-император 👑":"Каждое нажатие приближает тебя к трону";
+}
+async function api(url,body){
+ const r=await fetch(url,{method:body?"POST":"GET",headers:{"Content-Type":"application/json","X-Telegram-Init-Data":initData},body:body?JSON.stringify(body):undefined});
+ const data=await r.json(); if(!r.ok)throw Error(data.error||"Ошибка"); return data;
+}
+async function refresh(){try{state=await api("/api/state");render()}catch(e){if(!initData){$("notice").textContent="Открой игру через Telegram-бота после публикации.";}}}
+function notice(s){$("notice").textContent=s;setTimeout(()=>$("notice").textContent="",3500)}
+$("tap").onclick=async()=>{try{state=await api("/api/click",{});render()}catch(e){notice(e.message)}};
+$("buyClick").onclick=async()=>{try{state=await api("/api/upgrade",{type:"click"});render();notice("Улучшение куплено!")}catch(e){notice(e.message)}};
+$("buyAuto").onclick=async()=>{try{state=await api("/api/upgrade",{type:"auto"});render();notice("Золотая шахта построена!")}catch(e){notice(e.message)}};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("upgrades").classList.toggle("hidden",b.dataset.tab!=="upgrades");$("shop").classList.toggle("hidden",b.dataset.tab!=="shop")});
+document.querySelectorAll("[data-product]").forEach(b=>b.onclick=async()=>{try{const d=await api("/api/invoice",{product:b.dataset.product});notice(d.message)}catch(e){notice(e.message)}});
+setInterval(()=>{if(state.auto){state.coins+=state.auto;render()}},1000);
+refresh();
+</script></body></html>
